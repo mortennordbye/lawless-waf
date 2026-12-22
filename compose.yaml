@@ -40,7 +40,7 @@ services:
 
   # Web UI: Vite with hot reload, proxying /api to the API (one origin -> enter key once).
   ui:
-    image: node:20-slim
+    image: node:26-slim
     working_dir: /fe
     # `exec` so Vite (not the wrapping sh) becomes the process that receives SIGTERM; init + a short
     # grace make Ctrl+C / `make down` stop the UI promptly instead of waiting on Docker's SIGKILL.

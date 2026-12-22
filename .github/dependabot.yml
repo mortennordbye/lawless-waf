@@ -53,10 +53,29 @@ updates:
       interval: "weekly"
     cooldown:
       default-days: 7
+      # The base tag is rebuilt more often than once a week, so a cooldown would hold back its
+      # digest updates, and the security fixes in them, for good.
+      exclude: ["node", "python"]
     commit-message:
       prefix: "chore(deps):"
     groups:
       docker:
+        update-types: ["minor", "patch"]
+        patterns: ["*"]
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
+
+  - package-ecosystem: "docker-compose"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: "chore(deps):"
+    groups:
+      docker-compose:
         update-types: ["minor", "patch"]
         patterns: ["*"]
       security:
